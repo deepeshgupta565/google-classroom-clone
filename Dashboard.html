@@ -134,6 +134,62 @@
                 <div class="day">Sat</div>                
             </div>
         </div>
+      <div class="people-page" id="people-page">
+
+    <div class="teachers-section">
+
+        <div class="teacher-header">
+            <h2>Teachers</h2>
+
+            <button id="addTeacherBtn">
+                <i class="fa-solid fa-user-plus"></i>
+                Add Teacher
+            </button>
+        </div>
+
+        <div class="teacher-list">
+        </div>
+
+    </div>
+
+    <div class="students-section">
+        <h2>Students</h2>
+    </div>
+
+</div>
+
+    <div class="teacher-form-overlay" id="teacherFormOverlay">
+
+    <div class="teacher-form">
+
+        <h2>Add New Teacher</h2>
+
+        <form id="teacherForm">
+
+            <input type="text" id="teacherName"
+                placeholder="Enter Teacher Name" required>
+
+            <input type="email" id="teacherEmail"
+                placeholder="Enter Teacher Email" required>
+
+            <input type="password" id="teacherPassword"
+                placeholder="Enter Password" required>
+
+            <div class="teacher-form-buttons">
+                <button type="submit" id="saveTeacherBtn">
+                    Add Teacher
+                </button>
+
+                <button type="button" id="cancelTeacherBtn">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
    <script src="Dashboard.js"></script>
 </body>
 </html>
