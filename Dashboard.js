@@ -310,3 +310,130 @@ Teacherform.addEventListener("submit", (evet) => {
     Emails.textContent = TeacherCard.TeacherEmails;
   });
 });
+
+
+// Student Section Js 
+let StudentForm = document.querySelector("#studentForm");
+let Sname = document.querySelector("#studentName");
+let Semail = document.querySelector("#studentEmail");
+let Slist = document.querySelector("#studentList");
+let Scount = document.querySelector("#studentCount");
+let AddSBtn = document.querySelector("#addStudentBtn");
+let Soverlay = document.querySelector("#studentFormOverlay");
+let CancelSBtn = document.querySelector("#cancelStudentBtn");
+
+let Students = [];
+
+AddSBtn.addEventListener("click",()=>{
+    Soverlay.classList.add("active");
+})
+CancelSBtn.addEventListener("click",()=>{
+    Soverlay.classList.remove("active");
+})
+
+StudentForm.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    let SnameValue=Sname.value.trim();
+    let SemailValue = Semail.value.trim();
+    let Sobject ={
+        Snames:SnameValue,
+        Semail:SemailValue
+    }
+    Students.push(Sobject);
+    console.log(Students);
+    let Slength=Students.length;
+    console.log(Slength);
+    Scount.textContent=Slength;
+
+    let Scard = document.createElement("div");
+  Scard.classList.add("Student-card");
+let Stnames=document.createElement("h3");
+Stnames.textContent=Sobject.Snames;
+let Stemail=document.createElement("p");
+Stemail.textContent=Sobject.Semail;
+Scard.appendChild(Stnames);
+Scard.appendChild(Stemail);
+Slist.append(Scard);
+StudentForm.reset();
+const DeleteBtn = document.createElement("button");
+DeleteBtn.textContent="Delete";
+Scard.append(DeleteBtn);
+DeleteBtn.addEventListener("click",(event)=>{
+  let indexes = Students.findIndex((item)=>{
+    return item.Semail===Sobject.Semail;
+  })
+
+  Students.splice(indexes,1);
+  Scard.remove();
+      Scount.textContent = Students.length;
+  
+})
+  const EditBtn=document.createElement("button");
+  EditBtn.textContent="Edit";
+  Scard.append(EditBtn);
+
+EditBtn.addEventListener("click", (event) => {
+    let StudentNamePrompt = prompt(
+        `Current Student Name: ${Sobject.Snames}\nEnter New Name:`
+    );
+
+    if (StudentNamePrompt === null) {
+        return;
+    }
+
+    let NewName = StudentNamePrompt.trim();
+
+    if (NewName === "") {
+        alert("Student name cannot be empty!");
+        return;
+    }
+
+    Sobject.Snames = NewName;
+    Stnames.textContent = NewName;
+     let StudentEmailPrompt = prompt(
+    `Current Student Email: ${Sobject.Semail}\nEnter New Email:`
+);
+
+if (StudentEmailPrompt === null) {
+    return;
+}
+
+let NewEmail = StudentEmailPrompt.trim();
+
+if (NewEmail === "") {
+    alert("Student email cannot be empty");
+    return;
+}
+let EmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!EmailPattern.test(NewEmail)) {
+    alert("Please enter a valid email address!");
+    return;
+}
+
+
+let EmailExists = Students.some((item) => {
+    return item.Semail.toLowerCase() === NewEmail &&
+           item.Semail !== Sobject.Semail;
+});
+
+if (EmailExists) {
+    alert("This email already exists!");
+    return;
+}
+
+
+Sobject.Semail = NewEmail;
+Stemail.textContent = NewEmail;
+})
+
+});
+
+
+
+
+
+
+
+
+

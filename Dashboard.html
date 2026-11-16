@@ -152,9 +152,66 @@
 
     </div>
 
-    <div class="students-section">
-        <h2>Students</h2>
+   <div class="students-section" id="students-section">
+
+    <div class="student-header">
+        <div>
+            <h2>Students</h2>
+            <p>Total Students: <span id="studentCount">0</span></p>
+        </div>
+
+        <button id="addStudentBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            Add Student
+        </button>
     </div>
+
+    <div class="student-list" id="studentList">
+        
+    </div>
+
+</div>
+
+
+<div class="student-form-overlay" id="studentFormOverlay">
+
+    <div class="student-form">
+
+        <h2>Add New Student</h2>
+
+        <form id="studentForm">
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter Student Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="studentEmail"
+                placeholder="Enter Student Email"
+                required
+            >
+
+            <div class="student-form-buttons">
+
+                <button type="submit" id="saveStudentBtn">
+                    Add Student
+                </button>
+
+                <button type="button" id="cancelStudentBtn">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 </div>
 
