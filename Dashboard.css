@@ -1024,7 +1024,7 @@ img{
     gap: 20px;
 }
 
-/* Student Card */
+
 
 .Student-card {
     width: 250px;
@@ -1056,7 +1056,7 @@ img{
     font-weight: 600;
 }
 
-/* Edit Button */
+
 
 .Student-card .edit-btn {
     background-color: #0A6B59;
@@ -1067,7 +1067,7 @@ img{
     background-color: #084F43;
 }
 
-/* Delete Button */
+
 
 .Student-card .delete-btn {
     background-color: #d93025;
@@ -1079,7 +1079,7 @@ img{
     background-color: #b3261e;
 }
 
-/* Student Form Overlay */
+
 
 .student-form-overlay {
     position: fixed;
